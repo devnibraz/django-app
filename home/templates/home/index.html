@@ -1,0 +1,34 @@
+{% extends "base.html" %} 
+{% block start %}
+
+<h1>Hey! Wellcome to this django home page</h1>
+
+<div class="anchor">
+    <a href="/contact/">Contact</a> 
+    |
+    <a href="/about/">About</a>
+    |
+    <a href="/admin/">Admin</a>
+</div>
+
+<table class="container">
+  <tr>
+    <th>S.No</th>
+    <th>Name</th>
+    <th>Age</th>
+    <th>Can Vote</th>
+  </tr>
+  {% for person in peoples %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ person.name }}</td>
+    <td>{{ person.age }}</td>
+    <td {% if person.age >= 18 %} style="background-color: green;" {% else %} style="background-color: red;" {% endif %}>
+       {% if person.age >= 18 %} 👍
+      {% else %} 👎 {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+{% endblock %}

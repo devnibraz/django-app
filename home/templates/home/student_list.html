@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block start %}
+
+<h1>Student List</h1>
+
+<ul>
+  {% for student in students %}
+    <li>{{ student.name }} ({{ student.email }})</li>
+    <a href="{% url 'student-update' student.id %}">Edit</a>
+    <a href="{% url 'student-delete' student.id %}">Delete</a>
+  {% empty %}
+    <li>No students found.</li>
+  {% endfor %}
+</ul>
+
+<a href="{% url 'student-create' %}">Add New Student</a>
+
+{% endblock %}

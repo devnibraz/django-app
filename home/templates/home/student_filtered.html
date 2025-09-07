@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block start %}
+<h1>Filtered Students (Age ≥ 18, not Grade 10)</h1>
+<ul>
+    {% for student in students %}
+    <li>{{ student.name }} - Age: {{ student.age }} - School: {{ student.school.name }}</li>
+    {% empty %}
+    <li>No students found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
