@@ -1,12 +1,6 @@
 from django.utils.html import format_html
 from django.contrib import admin
-from .models import Product, UserForm, School , Student
-Student.objects.filter(school__isnull=True)
-
-s = School.objects.first()
-for student in Student.objects.filter(school__isnull=True):
-    student.school = s
-    student.save()
+from .models import Product, UserForm, School , Student, CustomUser
 
 class ProductAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "price", "description", "created_at","updated_at", "image")
@@ -44,4 +38,9 @@ class studentAdmin(admin.ModelAdmin):
     readonly_fields = ("created_at", "updated_at")
     list_per_page = 10
 
+class CustomUserAdmin(admin.ModelAdmin):
+    model = CustomUser
+    list_display = ["username", "email", "password", "created_at", "updated_at"]
+
 admin.site.register(Student, studentAdmin)
+admin.site.register(CustomUser, CustomUserAdmin)

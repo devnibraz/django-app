@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block start %}
+
+<h2>Restricted Page</h2>
+
+<p>Only users with special permissions can see this.</p>
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>
+
+{% endblock %}

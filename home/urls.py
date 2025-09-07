@@ -19,4 +19,9 @@ urlpatterns = [
     path("students/filtered/", filtered_students, name="filtered-students"),
     path("students/big-schools/", students_in_big_schools, name="students-big-schools"),
     path('form/', UserFormView.as_view(), name='UserFormView'),
+    path("register/", register, name="register"),
+    path("login/", user_login, name="login"),
+    path("logout/", user_logout, name="logout"),
+    path("dashboard/", dashboard, name="dashboard"),
+    path("restricted/", restricted_view, name="restricted"),
 ]

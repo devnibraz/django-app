@@ -3,13 +3,51 @@ from django.http import JsonResponse, HttpResponse, QueryDict
 from django.views.decorators.csrf import csrf_exempt
 from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.http import HttpResponseForbidden
 import json
 from django.db.models import Count, Avg, Max, Min, Subquery
 from .models import Product, Student, School
-from .forms import UserFormForm
+from .forms import UserFormForm, CustomUserCreationForm
+from django.views.generic import TemplateView
 from django.views import View
+from django.contrib.auth import login, authenticate, logout
+from django.contrib.auth.decorators import login_required, permission_required
+from django.contrib.auth.forms import AuthenticationForm
+
+
+def register(request):
+    if request.method == 'POST':
+        form = CustomUserCreationForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('login')  
+    else:
+        form = CustomUserCreationForm()
+    return render(request, 'home/register.html', {'form': form})
+
+def user_login(request):
+    if request.method == "POST":
+        form = AuthenticationForm(request, data=request.POST)
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+            return redirect("dashboard")
+    else:
+        form = AuthenticationForm()
+    return render(request, "home/login.html", {"form": form})
+
+def user_logout(request):
+    logout(request)
+    return redirect("login")
+
+def dashboard(request):
+    return render(request, "home/dashboard.html")
+
+@permission_required("home.view_customuser", raise_exception=True)
+def restricted_view(request):
+    return render(request, "home/restricted.html")
 
 def home(request):
     peoples = [{    
